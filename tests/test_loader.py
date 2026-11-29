@@ -6,6 +6,7 @@ from poseguide.data.loader import (
     list_scene_files,
     load_pose,
     load_scene,
+    load_datasets,
 )
 
 
@@ -19,6 +20,14 @@ def test_load_pose_has_joints() -> None:
     assert pose["id"]
     assert pose["joint_vector"].size == 13 * 3
     assert pose.get("standing") is True
+
+def test_dataset_license_filtering():
+    datasets = load_datasets(license_filter="CC-BY 4.0")
+    assert len(datasets) == 8
+    assert all(d["license"] == "CC-BY 4.0" for d in datasets)
+    
+    commercial_datasets = load_datasets(license_filter="CC-BY-NC 4.0")
+    assert len(commercial_datasets) == 0
 
 
 def test_load_scene_tags() -> None:
