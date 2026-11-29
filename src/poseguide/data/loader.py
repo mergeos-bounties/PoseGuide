@@ -95,3 +95,68 @@ def scene_tag_set(scene: dict) -> set[str]:
     tags = [str(t).strip().lower() for t in (scene.get("tags") or [])]
     mood = [str(m).strip().lower() for m in (scene.get("mood") or [])]
     return {t for t in tags + mood if t}
+
+DATASET_CONFIG = [
+    {
+        "name": "MPI-INF-3DHP",
+        "license": "CC-BY 4.0",
+        "url": "https://github.com/mpi-inf/3dhp",
+        "type": "3D",
+        "media": "video"
+    },
+    {
+        "name": "LSP",
+        "license": "CC-BY 4.0",
+        "url": "http://www.lspdataset.org/",
+        "type": "2D",
+        "media": "image"
+    },
+    {
+        "name": "COCO",
+        "license": "CC-BY 4.0",
+        "url": "http://cocodataset.org/",
+        "type": "2D",
+        "media": "image"
+    },
+    {
+        "name": "PoseTrack",
+        "license": "CC-BY 4.0",
+        "url": "http://posetrack.net/",
+        "type": "2D",
+        "media": "video"
+    },
+    {
+        "name": "Human3.6M",
+        "license": "CC-BY 4.0",
+        "url": "http://vision.soic.indiana.edu/3DMoCap/",
+        "type": "3D",
+        "media": "video"
+    },
+    {
+        "name": "3DPW",
+        "license": "CC-BY 4.0",
+        "url": "https://research.nvidia.com/labs/mll/3dpw/",
+        "type": "3D",
+        "media": "image"
+    },
+    {
+        "name": "AIST++",
+        "license": "CC-BY 4.0",
+        "url": "https://github.com/ashesh-jaiswal/AIST++",
+        "type": "3D",
+        "media": "video"
+    },
+    {
+        "name": "FreiHAND",
+        "license": "CC-BY 4.0",
+        "url": "https://lmb.informatik.uni-freiburg.de/freihand/",
+        "type": "2D",
+        "media": "image"
+    }
+]
+
+def load_datasets(license_filter: Optional[str] = None) -> List[Dict]:
+    """Load dataset metadata with optional license filtering"""
+    if license_filter:
+        return [d for d in DATASET_CONFIG if d["license"] == license_filter]
+    return DATASET_CONFIG
